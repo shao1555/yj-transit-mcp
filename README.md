@@ -65,6 +65,8 @@ Linux では libicu と tzdata が要る（多くのディストリビューシ�
 
 ```sh
 mise install          # .NET SDK 10
+mise run test         # 自動テスト（Yahoo!乗換案内への通信なし）
+mise run test:e2e     # 実サイトに接続する E2E テスト
 mise run publish      # ./dist/yj-transit-mcp（自己完結型の単一バイナリ）を作る
 ```
 
@@ -72,6 +74,18 @@ mise run publish      # ./dist/yj-transit-mcp（自己完結型の単一バイ�
 mise で入れた dotnet は `DOTNET_ROOT` を設定しないため、`bin/` 配下の apphost を直接指定すると起動しない。
 
 `v*` のタグを push すると、GitHub Actions が 3 環境向けにビルドし、スモークテスト（MCP の initialize と tools/list）を通してから Release を作る。
+
+## GitHub Actions
+
+プルリクエスト、main への push、`v*` タグの push で単体テストと E2E テストを実行する。
+単体テストの合格はリリースの条件。E2E テストは外部サイトの障害でリリースが止まらないよう独立したワークフローで実行する。
+サイト側の変更を検知するため、E2E テストは毎日 09:17（日本時間）にも実行を予約している。Actions の「E2E」から手動実行もできる。
+
+## E2E テスト
+
+`mise run test:e2e` は MCP サーバーを子プロセスとして起動し、stdio 経由で両ツールを呼び出す。
+Yahoo!乗換案内に実際に接続し、`shinjuku` の駅名・読み・所在地と、東京から新宿までの経路の時刻・運賃・路線・途中停車駅を検証する。
+通信障害や運休でも失敗することがあるため、失敗時は公式サイトで同じ条件（当日 10:00 出発）の検索結果を確認する。
 
 ## 登録
 

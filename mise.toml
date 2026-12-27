@@ -11,3 +11,11 @@ run = "dotnet run --project src/YjTransitMcp -c Release --no-launch-profile"
 [tasks.publish]
 description = "このマシン向けの自己完結型単一バイナリを ./dist に出力（.NET ランタイム不要）"
 run = "dotnet publish src/YjTransitMcp -c Release --use-current-runtime --self-contained -p:PublishSingleFile=true -o dist"
+
+[tasks.test]
+description = "外部 API に接続せずに自動テストを実行"
+run = "dotnet test tests/YjTransitMcp.Tests -c Release"
+
+[tasks."test:e2e"]
+description = "MCP サーバー経由で Yahoo!乗換案内に実際に接続して検証"
+run = "dotnet test tests/YjTransitMcp.E2E -c Release"
