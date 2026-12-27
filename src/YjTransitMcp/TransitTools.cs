@@ -169,7 +169,8 @@ public sealed class TransitTools(TransitClient client)
             !DateOnly.TryParseExact(date.Trim(), "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out d))
             throw new McpException("date は YYYY-MM-DD 形式で指定してください。");
         if (!string.IsNullOrWhiteSpace(time) &&
-            !TimeOnly.TryParseExact(time.Trim(), ["H:mm", "HH:mm"], CultureInfo.InvariantCulture, DateTimeStyles.None, out t))
+            (time.Trim().StartsWith("24:", StringComparison.Ordinal) ||
+             !TimeOnly.TryParseExact(time.Trim(), ["H:mm", "HH:mm"], CultureInfo.InvariantCulture, DateTimeStyles.None, out t)))
             throw new McpException("time は HH:MM 形式（24 時間制）で指定してください。");
         return d.ToDateTime(t);
     }

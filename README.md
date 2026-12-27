@@ -64,7 +64,7 @@ Linux では libicu と tzdata が要る（多くのディストリビューシ�
 ソースからビルドする場合:
 
 ```sh
-mise install          # .NET SDK 10
+mise install          # .NET SDK 11
 mise run test         # 自動テスト（Yahoo!乗換案内への通信なし）
 mise run test:e2e     # 実サイトに接続する E2E テスト
 mise run publish      # ./dist/yj-transit-mcp（自己完結型の単一バイナリ）を作る
